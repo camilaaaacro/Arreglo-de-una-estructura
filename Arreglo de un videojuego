@@ -1,0 +1,43 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+struct Videojuego {
+    string titulo;
+    string consola;
+    float precio;
+};
+
+int main() {
+    int cantidad = 4;
+    
+    // Creamos el arreglo de estructuras
+    Videojuego inventario[cantidad];
+
+    cout << "=== REGISTRO DE INVENTARIO ===" << endl;
+
+    for (int i = 0; i < cantidad; i++) {
+        cout << "\nVideojuego #" << i + 1 << endl;
+        
+        cout << "Ingrese el titulo (sin espacios): ";
+        cin >> inventario[i].titulo;
+        
+        cout << "Ingrese la consola: ";
+        cin >> inventario[i].consola;
+        
+        cout << "Ingrese el precio: $";
+        cin >> inventario[i].precio;
+    }
+
+    cout << "\n=======================================" << endl;
+    cout << "=== MOSTRANDO INVENTARIO COMPLETO ===" << endl;
+
+    for (int i = 0; i < cantidad; i++) {
+        cout << "\nJuego " << i + 1 << ":" << endl;
+        cout << "-> " << inventario[i].titulo << " (" << inventario[i].consola << ")" << endl;
+        cout << "-> Precio: $" << inventario[i].precio << endl;
+    }
+
+    return 0;
+}
